@@ -1,746 +1,176 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sam &amp; Sweep-7: Sector 4</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <title>Sam &amp; Sweep-7: Sector 4 — Page 1</title>
   <style>
-    :root,
-    html[data-theme="dark"] {
-      --bg: #0c111b;
-      --surface: #141c2b;
-      --page: #182132;
-      --page-border: #263248;
-      --text: #e2e8f0;
-      --heading: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #fbbf24;
-      --btn-bg: #1e293b;
-      --btn-hover: #2c3b52;
-      --spine: rgba(0, 0, 0, 0.45);
-      --sam-bg: rgba(56, 189, 248, 0.1);
-      --sweep-bg: rgba(251, 191, 36, 0.1);
-      --shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7);
-    }
-
-    html[data-theme="light"] {
-      --bg: #eae4da;
-      --surface: #ffffff;
-      --page: #fdfbf7;
-      --page-border: #d8d0c3;
-      --text: #1e293b;
-      --heading: #0f172a;
-      --muted: #64748b;
-      --accent: #0284c7;
-      --accent-2: #d97706;
-      --btn-bg: #f8fafc;
-      --btn-hover: #e2e8f0;
-      --spine: rgba(15, 23, 42, 0.12);
-      --sam-bg: #f0f9ff;
-      --sweep-bg: #fffbeb;
-      --shadow: 0 24px 50px -15px rgba(15, 23, 42, 0.18);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-      transition: background 0.25s, color 0.25s;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.6;
+      padding: 24px 16px;
     }
 
-    h1, h2, h3, .display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
     }
 
-    .shell {
-      width: 100%;
-      max-width: 1120px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    header {
+      text-align: center;
+      margin-bottom: 24px;
     }
 
-    /* Top bar */
-    .topbar {
-      background: var(--surface);
-      border: 1px solid var(--page-border);
-      border-radius: 14px;
-      padding: 12px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    header h1 {
+      font-size: 1.8rem;
+      color: #f8fafc;
     }
 
-    .brand h1 {
-      font-size: 1.05rem;
-      color: var(--heading);
-      line-height: 1.2;
+    header p {
+      color: #94a3b8;
+      font-size: 0.95rem;
     }
 
-    .brand p {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
+    .story {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
     }
 
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
+    .story p {
+      margin-bottom: 12px;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: 1px solid var(--page-border);
-      background: var(--btn-bg);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      transition: background 0.15s, transform 0.1s;
+    .story p:last-child {
+      margin-bottom: 0;
     }
 
-    button:hover:not(:disabled) {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
-    }
-
-    button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #0b111c;
-      border-color: transparent;
-      font-weight: 700;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.08);
-      background: var(--accent);
-    }
-
-    .pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--page-border);
-      background: var(--btn-bg);
-      color: var(--muted);
-    }
-
-    /* A5 Double-Page Spread */
-    .spread {
+    .gallery {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--page);
-      border: 1px solid var(--page-border);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      position: relative;
-      transition: opacity 0.18s ease;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
     }
 
-    .spread.fading {
-      opacity: 0;
-    }
-
-    .spread::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 24px;
-      transform: translateX(-50%);
-      background: linear-gradient(to right, transparent, var(--spine), transparent);
-      pointer-events: none;
-    }
-
-    .page {
-      padding: 28px 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 540px;
-      gap: 20px;
-    }
-
-    .page-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--page-border);
-      margin-bottom: 16px;
-    }
-
-    .page-head.right-head {
-      color: var(--accent-2);
-    }
-
-    .page-title {
-      font-size: 1.65rem;
-      color: var(--heading);
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-
-    .story-body {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      font-size: 0.98rem;
-      line-height: 1.65;
-    }
-
-    .line-sam {
-      background: var(--sam-bg);
-      border-left: 3px solid var(--accent);
-      padding: 10px 14px;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .line-sweep {
-      background: var(--sweep-bg);
-      border-left: 3px solid var(--accent-2);
-      padding: 10px 14px;
-      border-radius: 0 8px 8px 0;
-    }
-
-    .speaker {
-      font-size: 0.7rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 3px;
-    }
-
-    .line-sam .speaker { color: var(--accent); }
-    .line-sweep .speaker { color: var(--accent-2); }
-
-    .beatbox {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent-2);
-      border: 1px solid var(--accent-2);
-      border-radius: 999px;
-      padding: 1px 8px;
-      margin-bottom: 4px;
-    }
-
-    .page-foot {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--muted);
-      padding-top: 10px;
-      border-top: 1px solid var(--page-border);
-    }
-
-    /* Right-side panels */
-    .panels {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex: 1;
-      justify-content: center;
-    }
-
-    .panel-frame {
-      position: relative;
-      background: #0a0f18;
-      border: 1px solid var(--page-border);
+    .panel {
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 10px;
       overflow: hidden;
-      aspect-ratio: 16 / 9;
     }
 
-    .panel-frame img,
-    .panel-frame video {
+    .panel img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
     }
 
-    .panel-empty {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .panel figcaption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .choices {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
       text-align: center;
-      padding: 16px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      gap: 4px;
     }
 
-    .panel-caption {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(10, 15, 24, 0.82);
-      color: #f1f5f9;
-      padding: 6px 10px;
-      font-size: 0.76rem;
-      line-height: 1.3;
+    .choices h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: #fbbf24;
     }
 
-    /* Choices */
-    .choices-box {
-      background: var(--surface);
-      border: 1px solid var(--page-border);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
-
-    .choices-box.hidden {
-      display: none;
-    }
-
-    .choices-grid {
+    .choice-links {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 14px;
     }
 
-    .choice-btn {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .choice-links a {
+      display: block;
+      text-decoration: none;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 2px solid #38bdf8;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-weight: 600;
+      transition: background 0.15s;
     }
 
-    .choice-btn strong {
-      font-size: 0.95rem;
-      color: var(--heading);
+    .choice-links a:hover {
+      background: #1e3a5f;
     }
 
-    .choice-btn span {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .choice-links a span {
+      display: block;
       font-weight: 400;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-top: 4px;
     }
 
-    /* Bottom nav */
-    .navbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    @media (max-width: 860px) {
-      .spread {
-        grid-template-columns: 1fr;
-      }
-      .spread::after {
-        display: none;
-      }
-      .page {
-        min-height: auto;
-        padding: 20px;
-      }
-      .page-left {
-        border-bottom: 1px solid var(--page-border);
-      }
-      .choices-grid {
+    @media (max-width: 720px) {
+      .gallery, .choice-links {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-  <div class="shell">
-    <!-- Top Controls -->
-    <header class="topbar">
-      <div class="brand">
-        <h1>Sam &amp; Sweep-7: Sector 4</h1>
-        <p id="status-text">Chapter 1 &bull; Page 1 of 3</p>
-      </div>
-      <div class="controls">
-        <span class="pill" id="endings-pill">Endings: 0 / 5</span>
-        <button id="btn-audio" type="button">🔇 Muted</button>
-        <button id="btn-theme" type="button">☀️ Light</button>
-        <button id="btn-full" type="button">⛶ Fullscreen</button>
-        <button id="btn-reset" type="button">Reset</button>
-      </div>
+  <div class="container">
+    <header>
+      <h1>Sam &amp; Sweep-7: Sector 4</h1>
+      <p>Page 1 &mdash; The Corner at Dusk</p>
     </header>
 
-    <!-- Double-Page Spread -->
-    <main class="spread" id="spread">
-      <section class="page page-left">
-        <div>
-          <div class="page-head">
-            <span id="left-chapter">Chapter 1</span>
-            <span id="left-arc">Opening Arc</span>
-          </div>
-          <h2 class="page-title" id="left-title"></h2>
-          <div class="story-body" id="story-body"></div>
-        </div>
-        <div class="page-foot">
-          <span>Sam &amp; Sweep-7</span>
-          <span id="left-pnum">p. 1</span>
-        </div>
-      </section>
-
-      <section class="page page-right">
-        <div style="flex:1; display:flex; flex-direction:column;">
-          <div class="page-head right-head">
-            <span>Scene Panels</span>
-            <span id="panel-count">3 Frames</span>
-          </div>
-          <div class="panels" id="panels"></div>
-        </div>
-        <div class="page-foot">
-          <span>Sector 4 Interactive Novel</span>
-          <span id="right-pnum">p. 2</span>
-        </div>
-      </section>
-    </main>
-
-    <!-- Choices -->
-    <section class="choices-box hidden" id="choices-box">
-      <div class="display" style="font-size:0.75rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent-2);">
-        Choose Your Path
-      </div>
-      <div id="choice-prompt" style="font-size:0.9rem; color:var(--muted); margin-top:4px;"></div>
-      <div class="choices-grid" id="choices-grid"></div>
+    <section class="story">
+      <p>Sector 4 smelled like fresh rain and warm circuitry. It had been two weeks since Sam moved in, and the only thing that had spoken to him so far was the porch delivery drone—and that just beeped.</p>
+      <p>At the end of the block, beside a stack of wooden crates, Sam spotted a dented little yellow-and-teal janitor bot trying to balance a mop handle like a microphone. <em>“Yo! Sweep-7, reporting for adventure!”</em> the bot chirped, flashing pixel sunglasses across his visor.</p>
+      <p>Together they reached the corner where Sector 4 split in two. To the left loomed the rusted gates of the abandoned factory, humming softly behind the fog. To the right, warm string lights flickered over the quiet paths of the city park.</p>
     </section>
 
-    <!-- Navigation -->
-    <nav class="navbar">
-      <button id="btn-prev" type="button">&larr; Previous</button>
-      <span class="pill" id="page-indicator">Pages 1–2</span>
-      <button id="btn-next" type="button" class="btn-primary">Next &rarr;</button>
-    </nav>
+    <section class="gallery">
+      <figure class="panel">
+        <img src="images/p1-1.jpg" alt="Sam looking out over Sector 4 at twilight" />
+        <figcaption>Twilight settled over Sector 4 as the sky-trams glided past.</figcaption>
+      </figure>
+
+      <figure class="panel">
+        <img src="images/p1-2.jpg" alt="The quiet misty alley behind the depot" />
+        <figcaption>At the corner, the alley split toward the factory and the park.</figcaption>
+      </figure>
+
+      <figure class="panel">
+        <img src="images/p1-3.jpg" alt="Glowing cyan eyes peeking from behind the crates" />
+        <figcaption>Sweep-7 waited for Sam to pick their first direction.</figcaption>
+      </figure>
+    </section>
+
+    <section class="choices">
+      <h2>Which way do Sam and Sweep-7 go?</h2>
+      <div class="choice-links">
+        <a href="2a.html">
+          Enter the Abandoned Factory
+          <span>Head left through the rusted gates</span>
+        </a>
+        <a href="2b.html">
+          Head Towards the City Park
+          <span>Turn right toward the string lights</span>
+        </a>
+      </div>
+    </section>
   </div>
-
-  <script>
-    /* =====================================================================
-       Story Tree — Only edit/add new nodes right inside STORY below!
-       ===================================================================== */
-    const STORY = {
-      ch1_p1: {
-        chapter: 'Chapter 1',
-        arc: 'Opening Arc',
-        title: 'New Town, Same Quiet',
-        pages: [1, 2],
-        prev: null,
-        next: 'ch1_p2',
-        audio: null,
-        body: [
-          { type: 'text', text: 'Sector 4 smelled like fresh rain and warm circuitry. From his new balcony, Sam watched glowing mag-lev trams glide silently between glass sky-bridges.' },
-          { type: 'text', text: 'It had been two weeks since the move. School didn’t start until Monday, and the only thing that had spoken to him was the porch delivery drone—and that just beeped.' },
-          { type: 'sam', text: '“Sitting up here isn’t going to magically spawn a friend. Might as well check out that old robotics depot.”' },
-          { type: 'text', text: 'Zipping up his hoodie, Sam headed down to the misty alley behind the depot. Inside a stack of wooden crates, something gave a loud metallic wobble.' }
-        ],
-        panels: [
-          { src: 'images/p1-1.jpg', caption: 'Twilight settled over Sector 4 as Sam watched the sky-trams pass.' },
-          { src: 'images/p1-2.jpg', caption: 'Down in the misty alley, only the recycling bins hummed back.' },
-          { src: 'images/p1-3.jpg', caption: 'Warm light and sparks flickered from behind the crates.' }
-        ]
-      },
-
-      ch1_p2: {
-        chapter: 'Chapter 1',
-        arc: 'Opening Arc',
-        title: 'The Discarded MC',
-        pages: [3, 4],
-        prev: 'ch1_p1',
-        next: 'ch1_p3',
-        audio: null,
-        body: [
-          { type: 'text', text: 'Out tumbled a stumpy yellow-and-teal janitor bot. His cracked visor flashed pixel sunglasses as he swung a bent mop handle like a concert mic.' },
-          { type: 'sweep', beat: 'Brrt-chik-chika! BOOM!', text: '“Yo! They call me Sweep-7—former factory floor legend, future stadium headliner! Why did the mop break up with the broom? Because it felt swept off its feet! Mic drop—”' },
-          { type: 'text', text: 'Sweep-7 spun for a dramatic finish, clipped a soapy bucket, and windmilled backward in a shower of bubbles.' },
-          { type: 'sweep', text: '“—oops, that wasn’t my mic. That was my charging cable.”' }
-        ],
-        panels: [
-          { src: 'images/p2-1.jpg', caption: 'Sweep-7 popped out of the crate ready for his big debut.' },
-          { src: 'images/p2-2.jpg', caption: 'One heroic spin later, the soapy bucket won Round One.' },
-          { src: 'images/p2-3.jpg', caption: 'Sam couldn’t help grinning as he offered a polite thumbs-up.' }
-        ]
-      },
-
-      ch1_p3: {
-        chapter: 'Chapter 1',
-        arc: 'Choice #1',
-        title: 'The Big Plan',
-        pages: [5, 6],
-        prev: 'ch1_p2',
-        next: null,
-        audio: null,
-        body: [
-          { type: 'text', text: 'Sam helped Sweep-7 untangle his charging cable. For the first time since moving to Sector 4, the quiet didn’t feel quite so lonely.' },
-          { type: 'sam', text: '“Yeah, yeah, you’re very talented. I’m sure you’ll make it big someday. Anyway, we’ve got an afternoon to kill—what’s actually cool around here?”' },
-          { type: 'sweep', beat: 'Boots-n-cats! BEEP-BOOP!', text: '“Say no more! My scanner detects TWO legendary spots in Sector 4: the loud Rooftop Sky-Market, or the echoing Maintenance Tunnels below.”' }
-        ],
-        panels: [
-          { src: 'images/p3-1.jpg', caption: 'Sweep-7 projected two glowing arrows into the dusk.' },
-          { src: 'images/p3-2.jpg', caption: 'High above sat the Sky-Market; below waited the tunnels.' }
-        ],
-        choicePrompt: 'Where should Sam and Sweep-7 go first?',
-        choices: [
-          { label: 'Path A: Rooftop Sky-Market', desc: 'Neon stalls, snacks, and a public karaoke kiosk', target: 'a1' },
-          { label: 'Path B: Maintenance Tunnels', desc: 'Underground reverb and a mysterious sealed hatch', target: 'b1' }
-        ]
-      },
-
-      a1: {
-        chapter: 'Chapter 2A',
-        arc: 'Sky-Market',
-        title: 'Neon Lights & Open Mics',
-        pages: [7, 8],
-        prev: 'ch1_p3',
-        next: null,
-        body: [
-          { type: 'text', text: 'The service elevator opened onto the Rooftop Sky-Market—steam from noodle stalls, warm string lights, and kids trading holographic stickers.' },
-          { type: 'sweep', beat: 'Chika-chika-POW!', text: '“Whoa! Is that a public karaoke kiosk? Destiny is calling, Sam! And I definitely didn’t accidentally set my volume to MAX.”' }
-        ],
-        panels: [
-          { src: null, caption: 'Coming next: Sky-Market panels.' }
-        ],
-        choicePrompt: 'Placeholder branch — ready for Choice #2A:',
-        choices: [
-          { label: 'Back to Choice #1', desc: 'Try the other pathway', target: 'ch1_p3' }
-        ]
-      },
-
-      b1: {
-        chapter: 'Chapter 2B',
-        arc: 'Tunnels',
-        title: 'The Echo Chamber',
-        pages: [7, 8],
-        prev: 'ch1_p3',
-        next: null,
-        body: [
-          { type: 'text', text: 'A cool breeze drifted up the maintenance stairwell. Every footstep echoed down the steel tunnel like a marching band.' },
-          { type: 'sweep', beat: 'BOOM-bap... bap...', text: '“Listen to that reverb! Wait—did that sealed hatch door just tap a rhythm back at me?”' }
-        ],
-        panels: [
-          { src: null, caption: 'Coming next: Maintenance Tunnels panels.' }
-        ],
-        choicePrompt: 'Placeholder branch — ready for Choice #2B:',
-        choices: [
-          { label: 'Back to Choice #1', desc: 'Try the other pathway', target: 'ch1_p3' }
-        ]
-      }
-      /* === PASTE NEW PAGES/BRANCHES RIGHT BELOW THIS LINE === */
-    };
-
-    /* =====================================================================
-       Reader State & Audio
-       ===================================================================== */
-    const SAVE_KEY = 'sam_sweep7_clean_v1';
-    const state = { node: 'ch1_p1', endings: [], theme: 'dark', muted: true };
-    const audioEl = new Audio();
-
-    function load() {
-      try {
-        const s = JSON.parse(localStorage.getItem(SAVE_KEY) || '{}');
-        if (s.node && STORY[s.node]) state.node = s.node;
-        if (Array.isArray(s.endings)) state.endings = s.endings;
-        if (s.theme === 'light' || s.theme === 'dark') state.theme = s.theme;
-        if (typeof s.muted === 'boolean') state.muted = s.muted;
-      } catch (_) {}
-    }
-
-    function save() {
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {}
-    }
-
-    function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme);
-      document.getElementById('btn-theme').textContent = state.theme === 'dark' ? '☀️ Light' : '🌙 Dark';
-    }
-
-    function applyAudio() {
-      document.getElementById('btn-audio').textContent = state.muted ? '🔇 Muted' : '🔊 Sound On';
-      if (state.muted) audioEl.pause();
-    }
-
-    function render(id) {
-      const n = STORY[id];
-      if (!n) return;
-      const spread = document.getElementById('spread');
-      spread.classList.add('fading');
-
-      setTimeout(() => {
-        state.node = id;
-        if (n.isEnding && !state.endings.includes(id)) state.endings.push(id);
-        save();
-
-        document.getElementById('status-text').textContent = `${n.chapter} • ${n.arc}`;
-        document.getElementById('left-chapter').textContent = n.chapter;
-        document.getElementById('left-arc').textContent = n.arc;
-        document.getElementById('left-title').textContent = n.title;
-        document.getElementById('left-pnum').textContent = `p. ${n.pages[0]}`;
-        document.getElementById('right-pnum').textContent = `p. ${n.pages[1]}`;
-        document.getElementById('page-indicator').textContent = `Pages ${n.pages[0]}–${n.pages[1]}`;
-        document.getElementById('panel-count').textContent = `${n.panels.length} Frame${n.panels.length === 1 ? '' : 's'}`;
-        document.getElementById('endings-pill').textContent = `Endings: ${state.endings.length} / 5`;
-
-        // Left page story
-        const bodyEl = document.getElementById('story-body');
-        bodyEl.innerHTML = '';
-        n.body.forEach(item => {
-          const div = document.createElement('div');
-          if (item.type === 'sam') {
-            div.className = 'line-sam';
-            div.innerHTML = `<div class="speaker">Sam</div><p>${item.text}</p>`;
-          } else if (item.type === 'sweep') {
-            div.className = 'line-sweep';
-            const b = item.beat ? `<div class="beatbox">♪ ${item.beat}</div>` : '';
-            div.innerHTML = `<div class="speaker">Sweep-7</div>${b}<p>${item.text}</p>`;
-          } else {
-            div.innerHTML = `<p>${item.text}</p>`;
-          }
-          bodyEl.appendChild(div);
-        });
-
-        // Right page panels
-        const panelsEl = document.getElementById('panels');
-        panelsEl.innerHTML = '';
-        n.panels.forEach((p, idx) => {
-          const frame = document.createElement('figure');
-          frame.className = 'panel-frame';
-          if (p.src) {
-            const img = document.createElement('img');
-            img.src = p.src;
-            img.alt = p.caption || `Panel ${idx + 1}`;
-            img.onerror = () => {
-              frame.innerHTML = `
-                <div class="panel-empty">
-                  <strong>Panel ${idx + 1} not found</strong>
-                  <span>Tried to load: <code>${p.src}</code></span>
-                </div>
-                ${p.caption ? `<figcaption class="panel-caption">${p.caption}</figcaption>` : ''}
-              `;
-            };
-            frame.appendChild(img);
-          } else {
-            frame.innerHTML = `<div class="panel-empty"><strong>Panel ${idx + 1}</strong><span>Artwork slot ready</span></div>`;
-          }
-          if (p.caption) {
-            const cap = document.createElement('figcaption');
-            cap.className = 'panel-caption';
-            cap.textContent = p.caption;
-            frame.appendChild(cap);
-          }
-          panelsEl.appendChild(frame);
-        });
-
-        // Choices
-        const cBox = document.getElementById('choices-box');
-        const cGrid = document.getElementById('choices-grid');
-        if (n.choices && n.choices.length) {
-          cBox.classList.remove('hidden');
-          document.getElementById('choice-prompt').textContent = n.choicePrompt || '';
-          cGrid.innerHTML = '';
-          n.choices.forEach(c => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'choice-btn';
-            btn.innerHTML = `<strong>${c.label}</strong><span>${c.desc || ''}</span>`;
-            btn.onclick = () => { render(c.target); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-            cGrid.appendChild(btn);
-          });
-        } else {
-          cBox.classList.add('hidden');
-        }
-
-        // Audio hook
-        if (n.audio && !state.muted) {
-          audioEl.src = n.audio;
-          audioEl.play().catch(() => {});
-        } else {
-          audioEl.pause();
-        }
-
-        document.getElementById('btn-prev').disabled = !n.prev;
-        document.getElementById('btn-next').disabled = !n.next;
-        spread.classList.remove('fading');
-      }, 140);
-    }
-
-    document.getElementById('btn-theme').onclick = () => {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      applyTheme();
-      save();
-    };
-    document.getElementById('btn-audio').onclick = () => {
-      state.muted = !state.muted;
-      applyAudio();
-      save();
-    };
-    document.getElementById('btn-full').onclick = () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
-      else document.exitFullscreen().catch(() => {});
-    };
-    document.getElementById('btn-reset').onclick = () => {
-      state.node = 'ch1_p1';
-      state.endings = [];
-      save();
-      render('ch1_p1');
-    };
-    document.getElementById('btn-prev').onclick = () => {
-      const curr = STORY[state.node];
-      if (curr && curr.prev) render(curr.prev);
-    };
-    document.getElementById('btn-next').onclick = () => {
-      const curr = STORY[state.node];
-      if (curr && curr.next) render(curr.next);
-    };
-
-    document.addEventListener('keydown', e => {
-      const curr = STORY[state.node];
-      if (!curr) return;
-      if (e.key === 'ArrowRight' && curr.next) render(curr.next);
-      if (e.key === 'ArrowLeft' && curr.prev) render(curr.prev);
-    });
-
-    load();
-    applyTheme();
-    applyAudio();
-    render(state.node);
-  </script>
 </body>
 </html>
