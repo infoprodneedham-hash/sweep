@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sam &amp; Sweep-7: Sector 4 — Interactive Graphic Novel Reader</title>
+  <!-- Load Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Clean editorial & graphic-novel typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       Design Tokens: Light & Dark Mode Themes
+       ========================================================================== */
+    :root,
+    html[data-theme="dark"] {
+      --desk-bg-1: #0b0f17;
+      --desk-bg-2: #111827;
+      --desk-radial: rgba(56, 189, 248, 0.08);
+      --topbar-bg: rgba(15, 23, 42, 0.86);
+      --topbar-border: rgba(148, 163, 184, 0.18);
+      --ui-text: #f1f5f9;
+      --ui-muted: #94a3b8;
+      --btn-surface: #1e293b;
+      --btn-hover: #334155;
+      --btn-border: rgba(148, 163, 184, 0.25);
+
+      /* Booklet Pages (Dark mode: subtly muted warm charcoal-slate for comfortable reading) */
+      --book-frame: #1e293b;
+      --book-shadow: 0 32px 70px -18px rgba(0, 0, 0, 0.85), 0 12px 30px -12px rgba(0, 0, 0, 0.65);
+      --page-left-bg: linear-gradient(to right, #161d2b 0%, #1a2232 90%, #111722 100%);
+      --page-right-bg: linear-gradient(to left, #161d2b 0%, #1a2232 90%, #101620 100%);
+      --page-ink: #e2e8f0;
+      --page-heading: #f8fafc;
+      --page-muted: #94a3b8;
+      --page-rule: rgba(148, 163, 184, 0.18);
+      --spine-mid: rgba(0, 0, 0, 0.55);
+      --spine-edge: rgba(0, 0, 0, 0.12);
+
+      /* Dialogue accents */
+      --sam-bg: rgba(14, 165, 233, 0.10);
+      --sam-accent: #38bdf8;
+      --sweep-bg: rgba(245, 158, 11, 0.10);
+      --sweep-accent: #fbbf24;
+
+      /* Empty cinematic media frame */
+      --frame-bg: #0b101a;
+      --frame-border: #334155;
+      --frame-inner-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.06), inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+      --frame-badge-bg: rgba(15, 23, 42, 0.9);
+      --frame-badge-border: rgba(148, 163, 184, 0.25);
+      --frame-caption-bg: rgba(11, 16, 26, 0.92);
+      --frame-caption-text: #cbd5e1;
+    }
+
+    html[data-theme="light"] {
+      --desk-bg-1: #ede8df;
+      --desk-bg-2: #e2dbd0;
+      --desk-radial: rgba(217, 119, 6, 0.07);
+      --topbar-bg: rgba(255, 253, 249, 0.88);
+      --topbar-border: rgba(15, 23, 42, 0.12);
+      --ui-text: #0f172a;
+      --ui-muted: #64748b;
+      --btn-surface: #ffffff;
+      --btn-hover: #f1f5f9;
+      --btn-border: rgba(15, 23, 42, 0.14);
+
+      /* Booklet Pages (Light mode: crisp classic ivory A5 stock) */
+      --book-frame: #d6cfc2;
+      --book-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.24), 0 10px 24px -10px rgba(15, 23, 42, 0.14);
+      --page-left-bg: linear-gradient(to right, #fdfbf7 0%, #fffdf8 88%, #f0e9dc 100%);
+      --page-right-bg: linear-gradient(to left, #fdfbf7 0%, #fffdf8 88%, #ebe3d4 100%);
+      --page-ink: #1e293b;
+      --page-heading: #0f172a;
+      --page-muted: #64748b;
+      --page-rule: rgba(15, 23, 42, 0.12);
+      --spine-mid: rgba(15, 23, 42, 0.18);
+      --spine-edge: rgba(15, 23, 42, 0.04);
+
+      /* Dialogue accents */
+      --sam-bg: #f0f9ff;
+      --sam-accent: #0284c7;
+      --sweep-bg: #fffbeb;
+      --sweep-accent: #d97706;
+
+      /* Empty cinematic media frame */
+      --frame-bg: #111827;
+      --frame-border: #1e293b;
+      --frame-inner-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      --frame-badge-bg: rgba(15, 23, 42, 0.88);
+      --frame-badge-border: rgba(148, 163, 184, 0.25);
+      --frame-caption-bg: rgba(255, 253, 248, 0.96);
+      --frame-caption-text: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, var(--desk-radial), transparent 45%),
+        linear-gradient(160deg, var(--desk-bg-1) 0%, var(--desk-bg-2) 100%);
+      color: var(--ui-text);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Top Control Bar */
+    .topbar {
+      background: var(--topbar-bg);
+      border: 1px solid var(--topbar-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .icon-btn {
+      background: var(--btn-surface);
+      border: 1px solid var(--btn-border);
+      color: var(--ui-text);
+      transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       A5 Double-Page Spread Housing
+       ========================================================================== */
+    .book-stage {
+      perspective: 1800px;
+    }
+
+    .book-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 12px;
+      border: 1px solid var(--book-frame);
+      box-shadow: var(--book-shadow);
+      overflow: hidden;
+      position: relative;
+      transition: opacity 0.22s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    .book-spread.turning-out-next {
+      opacity: 0;
+      transform: translateX(-10px) rotateY(-2deg) scale(0.99);
+    }
+
+    .book-spread.turning-out-prev {
+      opacity: 0;
+      transform: translateX(10px) rotateY(2deg) scale(0.99);
+    }
+
+    /* Center spine crease (landscape tablet / laptop / desktop) */
+    .book-spread::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 50%;
+      width: 34px;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to right,
+        transparent 0%,
+        var(--spine-edge) 32%,
+        var(--spine-mid) 50%,
+        var(--spine-edge) 68%,
+        transparent 100%
+      );
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .page-left {
+      background: var(--page-left-bg);
+      color: var(--page-ink);
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-right {
+      background: var(--page-right-bg);
+      color: var(--page-ink);
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Responsive vertical stack on mobile / portrait tablet */
+    @media (max-width: 900px) {
+      .book-spread {
+        grid-template-columns: 1fr;
+      }
+      .book-spread::after {
+        display: none;
+      }
+      .page-left,
+      .page-right {
+        min-height: auto;
+      }
+      .page-left {
+        border-bottom: 1px solid var(--page-rule);
+      }
+    }
+
+    /* Dialogue blocks with refined speaker accent bars */
+    .dialogue-sam {
+      background: var(--sam-bg);
+      border-left: 3.5px solid var(--sam-accent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .dialogue-sweep {
+      background: var(--sweep-bg);
+      border-left: 3.5px solid var(--sweep-accent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .beatbox-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sweep-accent);
+      border: 1px solid var(--sweep-accent);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       Cinematic Media Panel Containers (No SVG Cartoons)
+       ========================================================================== */
+    .media-panel {
+      position: relative;
+      background: var(--frame-bg);
+      border: 2px solid var(--frame-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--frame-inner-bevel), 0 8px 20px -10px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .media-panel.aspect-16-9 {
+      aspect-ratio: 16 / 9;
+    }
+
+    .media-panel.aspect-4-3 {
+      aspect-ratio: 4 / 3;
+    }
+
+    .media-panel img,
+    .media-panel video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .panel-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 16px 40px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(148, 163, 184, 0.07), transparent 65%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.015) 0px,
+          rgba(255, 255, 255, 0.015) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+    }
+
+    .panel-meta-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .badge-chip {
+      background: var(--frame-badge-bg);
+      border: 1px solid var(--frame-badge-border);
+      color: #e2e8f0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .panel-caption-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--frame-caption-bg);
+      color: var(--frame-caption-text);
+      border-top: 1px solid var(--frame-border);
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.3;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Choice buttons */
+    .choice-card {
+      background: var(--btn-surface);
+      border: 1px solid var(--btn-border);
+      color: var(--ui-text);
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .choice-card:hover {
+      transform: translateY(-2px);
+      background: var(--btn-hover);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Subtle toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      opacity: 0;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center px-3 sm:px-6 py-4 sm:py-6">
+
+  <!-- ========================================================================
+       Top Control Bar
+       ======================================================================== -->
+  <header class="topbar w-full max-w-6xl rounded-2xl px-4 sm:px-5 py-3 mb-5 shadow-lg flex flex-wrap items-center justify-between gap-3">
+    <!-- Title & Chapter Indicator -->
+    <div class="min-w-0">
+      <h1 class="font-display font-bold text-base sm:text-lg tracking-tight leading-snug truncate">
+        Sam &amp; Sweep-7: <span class="text-sky-500 dark:text-sky-400">Sector 4</span>
+      </h1>
+      <p id="header-indicator" class="text-xs font-medium" style="color: var(--ui-muted);">
+        Chapter 1 &bull; Page 1 of 3
+      </p>
+    </div>
+
+    <!-- Reader Controls -->
+    <div class="flex items-center flex-wrap gap-2">
+      <!-- Endings Counter -->
+      <div class="icon-btn rounded-xl px-3 py-1.5 flex items-center gap-2 text-xs font-semibold cursor-default">
+        <span style="color: var(--ui-muted);">Endings</span>
+        <span id="endings-count" class="font-bold">0 / 5</span>
+        <span id="ending-dots" class="flex items-center gap-1" aria-label="Discovered endings">
+          <span class="w-2 h-2 rounded-full bg-slate-500/40"></span>
+          <span class="w-2 h-2 rounded-full bg-slate-500/40"></span>
+          <span class="w-2 h-2 rounded-full bg-slate-500/40"></span>
+          <span class="w-2 h-2 rounded-full bg-slate-500/40"></span>
+          <span class="w-2 h-2 rounded-full bg-slate-500/40"></span>
+        </span>
+      </div>
+
+      <!-- Sound / Mute Toggle (ready for beatbox audioUrl clips) -->
+      <button id="btn-audio" type="button" class="icon-btn rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Toggle beatbox &amp; SFX audio" aria-pressed="false">
+        <span id="audio-icon" aria-hidden="true">🔇</span>
+        <span id="audio-label" class="hidden sm:inline">Muted</span>
+      </button>
+
+      <!-- Light / Dark Mode Toggle -->
+      <button id="btn-theme" type="button" class="icon-btn rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Toggle light/dark mode">
+        <span id="theme-icon" aria-hidden="true">☀️</span>
+        <span id="theme-label" class="hidden sm:inline">Light</span>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button id="btn-fullscreen" type="button" class="icon-btn rounded-xl px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 cursor-pointer" title="Toggle fullscreen reading mode">
+        <span aria-hidden="true">⛶</span>
+        <span class="hidden md:inline">Fullscreen</span>
+      </button>
+
+      <!-- Reset Progress -->
+      <button id="btn-reset" type="button" class="icon-btn rounded-xl px-3 py-1.5 text-xs font-semibold cursor-pointer hover:text-rose-400">
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       Main Double-Page A5 Booklet Spread
+       ======================================================================== -->
+  <main class="w-full max-w-6xl flex-1 flex flex-col items-center book-stage">
+    <article id="book-spread" class="book-spread w-full" aria-live="polite">
+
+      <!-- LEFT PAGE: Narrative & Character Dialogue -->
+      <section class="page-left p-6 sm:p-8 lg:p-11">
+        <div>
+          <div class="flex items-center justify-between gap-2 pb-3 mb-5" style="border-bottom: 1px solid var(--page-rule);">
+            <span id="left-chapter-tag" class="text-[0.7rem] font-bold uppercase tracking-widest text-sky-500">
+              Chapter 1
+            </span>
+            <span id="left-path-tag" class="text-xs font-medium" style="color: var(--page-muted);">
+              Opening Arc
+            </span>
+          </div>
+
+          <h2 id="left-title" class="font-display font-bold text-2xl sm:text-3xl mb-5 tracking-tight leading-tight" style="color: var(--page-heading);">
+            New Town, Same Quiet
+          </h2>
+
+          <div id="left-content" class="space-y-4 text-[0.98rem] sm:text-[1.03rem] leading-relaxed">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <footer class="mt-8 pt-3 flex items-center justify-between text-xs font-medium" style="border-top: 1px solid var(--page-rule); color: var(--page-muted);">
+          <span>Sam &amp; Sweep-7 &bull; Sector 4</span>
+          <span id="left-page-num">p. 1</span>
+        </footer>
+      </section>
+
+      <!-- RIGHT PAGE: Cinematic Comic-Strip Media Panel Frames -->
+      <section class="page-right p-6 sm:p-8 lg:p-11">
+        <div class="flex-1 flex flex-col">
+          <div class="flex items-center justify-between gap-2 pb-3 mb-5" style="border-bottom: 1px solid var(--page-rule);">
+            <span class="text-[0.7rem] font-bold uppercase tracking-widest text-amber-500">
+              Scene Panels
+            </span>
+            <span id="right-panel-count" class="text-xs font-medium" style="color: var(--page-muted);">
+              3 Frames
+            </span>
+          </div>
+
+          <div id="right-panels" class="flex-1 flex flex-col justify-center gap-4">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <footer class="mt-8 pt-3 flex items-center justify-between text-xs font-medium" style="border-top: 1px solid var(--page-rule); color: var(--page-muted);">
+          <span>Ready for 3D stills / video loops</span>
+          <span id="right-page-num">p. 2</span>
+        </footer>
+      </section>
+    </article>
+
+    <!-- ======================================================================
+         Dynamic Branching Choice Section (shown when node.choices exists)
+         ====================================================================== -->
+    <section id="choices-section" class="w-full mt-5 hidden">
+      <div class="topbar rounded-2xl p-4 sm:p-5 shadow-xl">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-500">Choose Your Path</span>
+          <span id="choices-prompt" class="text-sm font-medium" style="color: var(--ui-muted);">Where should Sam and Sweep-7 go next?</span>
+        </div>
+        <div id="choices-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Choice cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Bottom Navigation Bar
+         ====================================================================== -->
+    <nav class="w-full mt-5 flex items-center justify-between gap-3">
+      <button id="btn-prev" type="button" class="icon-btn rounded-xl px-4 sm:px-5 py-2.5 text-sm font-semibold flex items-center gap-2 disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+        <span>&larr;</span>
+        <span>Previous</span>
+      </button>
+
+      <div id="bottom-page-indicator" class="text-xs font-medium px-3 py-1.5 rounded-full" style="color: var(--ui-muted);">
+        Pages 1–2
+      </div>
+
+      <button id="btn-next" type="button" class="rounded-xl px-4 sm:px-5 py-2.5 text-sm font-bold flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 transition-colors disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+        <span>Next</span>
+        <span>&rarr;</span>
+      </button>
+    </nav>
+  </main>
+
+  <!-- Custom Reset Modal (no alert/confirm) -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="topbar rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center">
+      <h3 class="font-display font-bold text-lg mb-2">Reset Reader Progress?</h3>
+      <p class="text-sm mb-5" style="color: var(--ui-muted);">
+        Jump back to Chapter 1, Page 1. You can keep your discovered endings or clear everything.
+      </p>
+      <div class="flex flex-col gap-2">
+        <button id="modal-restart-story" type="button" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm cursor-pointer">
+          Back to Page 1 (Keep Endings)
+        </button>
+        <button id="modal-clear-all" type="button" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm cursor-pointer">
+          Clear All Progress
+        </button>
+        <button id="modal-cancel" type="button" class="icon-btn w-full py-2 rounded-xl text-sm font-semibold cursor-pointer">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast topbar px-4 py-2 rounded-full text-xs font-semibold shadow-xl">
+    Saved
+  </div>
+
+  <script>
+    /* ========================================================================
+       1. Audio Controller (Ready for Future Beatbox & SFX Clips)
+       ========================================================================
+       When a node includes `audioUrl: "audio/sweep7_beat1.mp3"`, it will play
+       automatically on page turn if unmuted, and stop cleanly on mute/change.
+       ======================================================================== */
+    class BookletAudioController {
+      constructor() {
+        this.audio = new Audio();
+        this.audio.preload = 'auto';
+        this.muted = true; // Default muted until user enables
+        this.currentUrl = null;
+      }
+
+      setMuted(isMuted) {
+        this.muted = Boolean(isMuted);
+        if (this.muted) {
+          this.stop();
+        } else if (this.currentUrl) {
+          this.play(this.currentUrl);
+        }
+      }
+
+      play(url) {
+        this.currentUrl = url || null;
+        if (!url || this.muted) {
+          this.stop(false);
+          return;
+        }
+        try {
+          if (this.audio.src !== new URL(url, window.location.href).href) {
+            this.audio.src = url;
+          }
+          this.audio.currentTime = 0;
+          const playPromise = this.audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(err => {
+              console.info('Audio playback awaiting user gesture or valid file:', err.message);
+            });
+          }
+        } catch (err) {
+          console.info('Audio clip not loaded yet:', err.message);
+        }
+      }
+
+      stop(clearUrl = false) {
+        try {
+          this.audio.pause();
+          this.audio.currentTime = 0;
+        } catch (_) {}
+        if (clearUrl) this.currentUrl = null;
+      }
+    }
+
+    const audioController = new BookletAudioController();
+
+    /* ========================================================================
+       2. JSON-Driven Story Engine (STORY_NODES)
+       ========================================================================
+       Each panel accepts:
+         - panelLabel: string (e.g., "Panel 1")
+         - aspect: "16:9" | "4:3"
+         - mediaUrl: string | null (for .png / .webp / .jpg)
+         - videoUrl: string | null (for looping .mp4 / .webm)
+         - caption: string
+       Each node accepts an optional `audioUrl: string | null`.
+       ======================================================================== */
+    const STORY_NODES = {
+      ch1_p1: {
+        id: 'ch1_p1',
+        chapter: 'Chapter 1',
+        pathLabel: 'Opening Arc',
+        pageLeftNum: 1,
+        pageRightNum: 2,
+        title: 'New Town, Same Quiet',
+        indicator: 'Chapter 1 • Page 1 of 3',
+        prevId: null,
+        nextId: 'ch1_p2',
+        audioUrl: null, // Future hook: e.g. "audio/ch1_p1_ambience.mp3"
+        blocks: [
+          {
+            type: 'narrative',
+            text: 'Sector 4 smelled like fresh rain and warm circuitry. From the balcony of his new apartment, Sam watched glowing mag-lev trams glide silently between glass sky-bridges.'
+          },
+          {
+            type: 'narrative',
+            text: 'It had been two weeks since the move. School didn’t start until Monday, and the only one who had spoken to him so far was the porch delivery drone—and even that just beeped.'
+          },
+          {
+            type: 'sam',
+            speaker: 'Sam',
+            text: '“Okay. Sitting up here isn’t going to magically spawn a friend. Might as well check out that old robotics depot.”'
+          },
+          {
+            type: 'narrative',
+            text: 'Zipping up his oversized blue hoodie, Sam slipped down to the quiet alley behind the depot. Past a row of humming recycling bins, something inside a pile of wooden crates gave a loud, metallic wobble.'
+          }
+        ],
+        panels: [
+          {
+            panelLabel: 'Panel 1',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Twilight settled over Sector 4 as Sam watched the sky-trams pass.'
+          },
+          {
+            panelLabel: 'Panel 2',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Down in the misty alley, only the recycling bins hummed back.'
+          },
+          {
+            panelLabel: 'Panel 3',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Two glowing cyan pixels peeked out from behind the crates.'
+          }
+        ],
+        choices: null
+      },
+
+      ch1_p2: {
+        id: 'ch1_p2',
+        chapter: 'Chapter 1',
+        pathLabel: 'Opening Arc',
+        pageLeftNum: 3,
+        pageRightNum: 4,
+        title: 'The Discarded MC',
+        indicator: 'Chapter 1 • Page 2 of 3',
+        prevId: 'ch1_p1',
+        nextId: 'ch1_p3',
+        audioUrl: null, // Future hook: e.g. "audio/sweep7_intro_beatbox.mp3"
+        blocks: [
+          {
+            type: 'narrative',
+            text: 'Out tumbled a stumpy, slightly dented yellow-and-teal janitor bot. His cracked visor flashed pixel-art sunglasses as he swung a bent mop handle like a concert microphone.'
+          },
+          {
+            type: 'sweep',
+            speaker: 'Sweep-7',
+            beatbox: 'Brrt-chik-chika! BOOM!',
+            text: '“Yo! They call me Sweep-7, former factory floor legend, future stadium headliner! Why did the mop break up with the broom? Because it felt swept off its feet! Mic drop—”'
+          },
+          {
+            type: 'narrative',
+            text: 'Sweep-7 spun for a dramatic finish, immediately clipped a soapy bucket, and windmilled backward in a shower of bubbles.'
+          },
+          {
+            type: 'sweep',
+            speaker: 'Sweep-7',
+            text: '“—oops, that wasn’t my mic. That was my charging cable.”'
+          }
+        ],
+        panels: [
+          {
+            panelLabel: 'Panel 1',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Sweep-7 popped out of the crate ready for his big debut.'
+          },
+          {
+            panelLabel: 'Panel 2',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'One heroic spin later, the soapy bucket won Round One.'
+          },
+          {
+            panelLabel: 'Panel 3',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Sam couldn’t help grinning as he offered a polite thumbs-up.'
+          }
+        ],
+        choices: null
+      },
+
+      ch1_p3: {
+        id: 'ch1_p3',
+        chapter: 'Chapter 1',
+        pathLabel: 'Choice Point #1',
+        pageLeftNum: 5,
+        pageRightNum: 6,
+        title: 'The Big Plan',
+        indicator: 'Chapter 1 • Page 3 of 3 (Choice #1)',
+        prevId: 'ch1_p2',
+        nextId: null,
+        audioUrl: null, // Future hook: e.g. "audio/sweep7_holoscan.mp3"
+        blocks: [
+          {
+            type: 'narrative',
+            text: 'Sam helped Sweep-7 untangle his charging cable and upright the bucket. For the first time since moving to Sector 4, the quiet didn’t feel quite so lonely.'
+          },
+          {
+            type: 'sam',
+            speaker: 'Sam',
+            text: '“Yeah, yeah, you’re very talented. I’m sure you’ll make it big someday. Anyway, we’ve got an afternoon to kill—what’s actually cool around here?”'
+          },
+          {
+            type: 'sweep',
+            speaker: 'Sweep-7',
+            beatbox: 'Boots-n-cats! BEEP-BOOP!',
+            text: '“Say no more, my hype-man! My chest scanner detects TWO legendary destinations in Sector 4. One’s loud and packed with snacks; the other’s spooky with incredible acoustics.”'
+          },
+          {
+            type: 'narrative',
+            text: 'Two glowing arrows flickered out of Sweep-7’s chest plate, lighting up the twilight alley. Which way should they go?'
+          }
+        ],
+        panels: [
+          {
+            panelLabel: 'Panel 1',
+            aspect: '4:3',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Sweep-7 beamed as two holographic arrows projected into the dusk.'
+          },
+          {
+            panelLabel: 'Panel 2',
+            aspect: '4:3',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'High above sat the Rooftop Sky-Market; below waited the echoing tunnels.'
+          }
+        ],
+        choicePrompt: 'Where should Sam and Sweep-7 head next?',
+        choices: [
+          {
+            label: 'Path A: Rooftop Sky-Market',
+            sublabel: 'Head up to the neon stalls & public karaoke kiosk',
+            targetId: 'pathA_p1',
+            accent: 'border-l-4 border-l-amber-500'
+          },
+          {
+            label: 'Path B: Maintenance Tunnels',
+            sublabel: 'Sneak underground where the echoes are legendary',
+            targetId: 'pathB_p1',
+            accent: 'border-l-4 border-l-sky-500'
+          }
+        ]
+      },
+
+      // Stub Node — Branch A (Ready for Pillar 2: Choice #2 -> #3 -> Endings)
+      pathA_p1: {
+        id: 'pathA_p1',
+        chapter: 'Chapter 2A',
+        pathLabel: 'Path A • Sky-Market',
+        pageLeftNum: 7,
+        pageRightNum: 8,
+        title: 'Neon Lights & Open Mics',
+        indicator: 'Chapter 2A • Sky-Market (Stub)',
+        prevId: 'ch1_p3',
+        nextId: null,
+        audioUrl: null,
+        blocks: [
+          {
+            type: 'narrative',
+            text: 'The service elevator opened straight onto the Rooftop Sky-Market—a bustling maze of noodle steam, warm festoon bulbs, and kids trading holographic stickers.'
+          },
+          {
+            type: 'sweep',
+            speaker: 'Sweep-7',
+            beatbox: 'Chika-chika-POW!',
+            text: '“Whoa! Do you see that public karaoke kiosk? Destiny is calling, Sam! And I definitely didn’t accidentally set my volume to MAX.”'
+          },
+          {
+            type: 'narrative',
+            text: '<em>[Pillar 2 Placeholder — Choice #2A plugs in here, branching toward the 5 ultimate endings.]</em>'
+          }
+        ],
+        panels: [
+          {
+            panelLabel: 'Panel 1',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'The glowing Rooftop Sky-Market stretches across Sector 4.'
+          },
+          {
+            panelLabel: 'Panel 2',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Sweep-7 locks eyes with the public karaoke kiosk.'
+          }
+        ],
+        choicePrompt: 'Stub navigation:',
+        choices: [
+          {
+            label: 'Back to Choice #1',
+            sublabel: 'Return and test Path B (Maintenance Tunnels)',
+            targetId: 'ch1_p3',
+            accent: 'border-l-4 border-l-slate-400'
+          }
+        ]
+      },
+
+      // Stub Node — Branch B (Ready for Pillar 2: Choice #2 -> #3 -> Endings)
+      pathB_p1: {
+        id: 'pathB_p1',
+        chapter: 'Chapter 2B',
+        pathLabel: 'Path B • Tunnels',
+        pageLeftNum: 7,
+        pageRightNum: 8,
+        title: 'The Echo Chamber',
+        indicator: 'Chapter 2B • Maintenance Tunnels (Stub)',
+        prevId: 'ch1_p3',
+        nextId: null,
+        audioUrl: null,
+        blocks: [
+          {
+            type: 'narrative',
+            text: 'A cool breeze rushed up from the sealed maintenance stairwell. Every footstep echoed down the curved steel tube until it sounded like a marching band.'
+          },
+          {
+            type: 'sweep',
+            speaker: 'Sweep-7',
+            beatbox: 'BOOM-bap... bap... bap...',
+            text: '“Ohhh yeah. Listen to that reverb! Wait—did that sealed hatch door just tap a rhythm back at me?”'
+          },
+          {
+            type: 'narrative',
+            text: '<em>[Pillar 2 Placeholder — Choice #2B plugs in here, branching toward the 5 ultimate endings.]</em>'
+          }
+        ],
+        panels: [
+          {
+            panelLabel: 'Panel 1',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'Curved steel maintenance tunnels disappear into the mist.'
+          },
+          {
+            panelLabel: 'Panel 2',
+            aspect: '16:9',
+            mediaUrl: null,
+            videoUrl: null,
+            caption: 'A sealed hatch door faintly vibrates to a mystery beat.'
+          }
+        ],
+        choicePrompt: 'Stub navigation:',
+        choices: [
+          {
+            label: 'Back to Choice #1',
+            sublabel: 'Return and test Path A (Rooftop Sky-Market)',
+            targetId: 'ch1_p3',
+            accent: 'border-l-4 border-l-slate-400'
+          }
+        ]
+      }
+    };
+
+    /* ========================================================================
+       3. State & localStorage Persistence
+       ======================================================================== */
+    const STORAGE_KEY = 'sam_sweep7_reader_v2';
+
+    let state = {
+      currentNodeId: 'ch1_p1',
+      discoveredEndings: [],
+      theme: 'dark',
+      muted: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.currentNodeId && STORY_NODES[parsed.currentNodeId]) {
+          state.currentNodeId = parsed.currentNodeId;
+        }
+        if (Array.isArray(parsed.discoveredEndings)) {
+          state.discoveredEndings = parsed.discoveredEndings;
+        }
+        if (parsed.theme === 'light' || parsed.theme === 'dark') {
+          state.theme = parsed.theme;
+        }
+        if (typeof parsed.muted === 'boolean') {
+          state.muted = parsed.muted;
+        }
+      } catch (err) {
+        console.warn('Failed to load reader state:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Failed to save reader state:', err);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    /* ========================================================================
+       4. UI Controls (Theme, Audio, Fullscreen, Endings Tracker)
+       ======================================================================== */
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const isDark = theme === 'dark';
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isDark ? 'Light' : 'Dark';
+      saveState();
+    }
+
+    function applyAudioState(muted, notify = false) {
+      state.muted = muted;
+      audioController.setMuted(muted);
+      const btn = document.getElementById('btn-audio');
+      btn.setAttribute('aria-pressed', String(!muted));
+      document.getElementById('audio-icon').textContent = muted ? '🔇' : '🔊';
+      document.getElementById('audio-label').textContent = muted ? 'Muted' : 'Sound On';
+      saveState();
+      if (notify) {
+        showToast(muted ? 'Audio muted' : 'Sound enabled (ready for beatbox clips)');
+      }
+    }
+
+    function updateEndingsUI() {
+      const count = state.discoveredEndings.length;
+      document.getElementById('endings-count').textContent = `${count} / 5`;
+      const dots = document.getElementById('ending-dots').children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].className = i < count
+          ? 'w-2 h-2 rounded-full bg-amber-400'
+          : 'w-2 h-2 rounded-full bg-slate-500/40';
+      }
+    }
+
+    /* ========================================================================
+       5. Render Engine
+       ======================================================================== */
+    function renderNode(nodeId, direction = 'next') {
+      const node = STORY_NODES[nodeId];
+      if (!node) return;
+
+      const spread = document.getElementById('book-spread');
+      spread.classList.add(direction === 'prev' ? 'turning-out-prev' : 'turning-out-next');
+
+      setTimeout(() => {
+        state.currentNodeId = node.id;
+
+        if (node.isEnding && !state.discoveredEndings.includes(node.id)) {
+          state.discoveredEndings.push(node.id);
+          showToast(`Ending discovered! (${state.discoveredEndings.length} / 5)`);
+        }
+
+        saveState();
+        audioController.play(node.audioUrl);
+
+        // Metadata
+        document.getElementById('header-indicator').textContent = node.indicator;
+        document.getElementById('left-chapter-tag').textContent = node.chapter;
+        document.getElementById('left-path-tag').textContent = node.pathLabel;
+        document.getElementById('left-title').textContent = node.title;
+        document.getElementById('left-page-num').textContent = `p. ${node.pageLeftNum}`;
+        document.getElementById('right-page-num').textContent = `p. ${node.pageRightNum}`;
+        document.getElementById('bottom-page-indicator').textContent = `Pages ${node.pageLeftNum}–${node.pageRightNum}`;
+        document.getElementById('right-panel-count').textContent =
+          `${node.panels.length} ${node.panels.length === 1 ? 'Frame' : 'Frames'}`;
+
+        // Left page narrative & dialogue
+        const leftContent = document.getElementById('left-content');
+        leftContent.innerHTML = '';
+        node.blocks.forEach(block => {
+          const el = document.createElement('div');
+          if (block.type === 'narrative') {
+            el.innerHTML = `<p>${block.text}</p>`;
+          } else if (block.type === 'sam') {
+            el.className = 'dialogue-sam py-3 px-4';
+            el.innerHTML = `
+              <div class="text-[0.7rem] font-extrabold uppercase tracking-widest mb-1" style="color: var(--sam-accent);">${block.speaker}</div>
+              <p class="font-medium">${block.text}</p>
+            `;
+          } else if (block.type === 'sweep') {
+            el.className = 'dialogue-sweep py-3 px-4';
+            const beat = block.beatbox
+              ? `<div class="beatbox-pill"><span>♪</span><span>${block.beatbox}</span></div>`
+              : '';
+            el.innerHTML = `
+              <div class="text-[0.7rem] font-extrabold uppercase tracking-widest mb-1" style="color: var(--sweep-accent);">${block.speaker}</div>
+              ${beat}
+              <p class="font-medium">${block.text}</p>
+            `;
+          }
+          leftContent.appendChild(el);
+        });
+
+        // Right page clean media panel containers (supports videoUrl, mediaUrl, or refined empty frame)
+        const rightPanels = document.getElementById('right-panels');
+        rightPanels.innerHTML = '';
+        node.panels.forEach((panel, idx) => {
+          const frame = document.createElement('figure');
+          const aspectClass = panel.aspect === '4:3' ? 'aspect-4-3' : 'aspect-16-9';
+          const label = panel.panelLabel || `Panel ${idx + 1}`;
+          const aspectText = panel.aspect || '16:9';
+          frame.className = `media-panel ${aspectClass}`;
+
+          let mediaHtml = '';
+          if (panel.videoUrl) {
+            mediaHtml = `<video src="${panel.videoUrl}" ${panel.mediaUrl ? `poster="${panel.mediaUrl}"` : ''} autoplay loop muted playsinline></video>`;
+          } else if (panel.mediaUrl) {
+            mediaHtml = `<img src="${panel.mediaUrl}" alt="${panel.caption || label}" loading="lazy" />`;
+          } else {
+            mediaHtml = `
+              <div class="panel-placeholder">
+                <span class="text-xs font-semibold uppercase tracking-widest text-slate-400">
+                  Awaiting Artwork &mdash; ${label}
+                </span>
+                <span class="text-[0.72rem] text-slate-500 mt-1">
+                  Drop a 3D still or looping clip (${aspectText})
+                </span>
+              </div>
+            `;
+          }
+
+          frame.innerHTML = `
+            <div class="panel-meta-badge">
+              <span class="badge-chip">${label}</span>
+              <span class="badge-chip">${aspectText}</span>
+            </div>
+            ${mediaHtml}
+            ${panel.caption ? `<figcaption class="panel-caption-bar">${panel.caption}</figcaption>` : ''}
+          `;
+          rightPanels.appendChild(frame);
+        });
+
+        // Choices section
+        const choicesSection = document.getElementById('choices-section');
+        const choicesGrid = document.getElementById('choices-grid');
+        if (node.choices && node.choices.length > 0) {
+          choicesSection.classList.remove('hidden');
+          document.getElementById('choices-prompt').textContent = node.choicePrompt || 'Select your next path:';
+          choicesGrid.innerHTML = '';
+          node.choices.forEach(choice => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `choice-card rounded-xl p-4 text-left cursor-pointer ${choice.accent || ''}`;
+            btn.innerHTML = `
+              <div class="font-display font-bold text-base">${choice.label}</div>
+              <div class="text-xs mt-1" style="color: var(--ui-muted);">${choice.sublabel || ''}</div>
+            `;
+            btn.addEventListener('click', () => {
+              renderNode(choice.targetId, 'next');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            choicesGrid.appendChild(btn);
+          });
+        } else {
+          choicesSection.classList.add('hidden');
+        }
+
+        // Prev/Next button states
+        document.getElementById('btn-prev').disabled = !node.prevId;
+        document.getElementById('btn-next').disabled = !node.nextId;
+
+        updateEndingsUI();
+        spread.classList.remove('turning-out-next', 'turning-out-prev');
+      }, 160);
+    }
+
+    /* ========================================================================
+       6. Event Listeners & Boot
+       ======================================================================== */
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('btn-audio').addEventListener('click', () => {
+      applyAudioState(!state.muted, true);
+    });
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {
+          showToast('Fullscreen not supported in this frame');
+        });
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      const curr = STORY_NODES[state.currentNodeId];
+      if (curr && curr.prevId) {
+        renderNode(curr.prevId, 'prev');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      const curr = STORY_NODES[state.currentNodeId];
+      if (curr && curr.nextId) {
+        renderNode(curr.nextId, 'next');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    // Reset modal
+    const resetModal = document.getElementById('reset-modal');
+    const closeModal = () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    };
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('modal-restart-story').addEventListener('click', () => {
+      closeModal();
+      renderNode('ch1_p1', 'prev');
+      showToast('Returned to Chapter 1, Page 1');
+    });
+    document.getElementById('modal-clear-all').addEventListener('click', () => {
+      state.currentNodeId = 'ch1_p1';
+      state.discoveredEndings = [];
+      saveState();
+      closeModal();
+      renderNode('ch1_p1', 'prev');
+      showToast('All progress cleared');
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') {
+        const curr = STORY_NODES[state.currentNodeId];
+        if (curr && curr.nextId) renderNode(curr.nextId, 'next');
+      } else if (e.key === 'ArrowLeft') {
+        const curr = STORY_NODES[state.currentNodeId];
+        if (curr && curr.prevId) renderNode(curr.prevId, 'prev');
+      }
+    });
+
+    // Initialize reader
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme(state.theme);
+      applyAudioState(state.muted, false);
+      renderNode(state.currentNodeId, 'next');
+    });
+  </script>
+</body>
+</html>
