@@ -455,7 +455,7 @@
 
   <script>
     /* =====================================================================
-       Story Tree — Edit or add new nodes right here (no extra HTML files!)
+       Story Tree — Only edit/add new nodes right inside STORY below!
        ===================================================================== */
     const STORY = {
       ch1_p1: {
@@ -473,9 +473,9 @@
           { type: 'text', text: 'Zipping up his hoodie, Sam headed down to the misty alley behind the depot. Inside a stack of wooden crates, something gave a loud metallic wobble.' }
         ],
         panels: [
-          { src: '/images/p1-1.jpg', caption: 'Twilight settled over Sector 4 as Sam watched the sky-trams pass.' },
-          { src: '/images/p1-2.jpg', caption: 'Down in the misty alley, only the recycling bins hummed back.' },
-          { src: '/images/p1-3.jpg', caption: 'Warm light and sparks flickered from behind the crates.' }
+          { src: 'images/p1-1.jpg', caption: 'Twilight settled over Sector 4 as Sam watched the sky-trams pass.' },
+          { src: 'images/p1-2.jpg', caption: 'Down in the misty alley, only the recycling bins hummed back.' },
+          { src: 'images/p1-3.jpg', caption: 'Warm light and sparks flickered from behind the crates.' }
         ]
       },
 
@@ -494,9 +494,9 @@
           { type: 'sweep', text: '“—oops, that wasn’t my mic. That was my charging cable.”' }
         ],
         panels: [
-          { src: '/images/p2-1.jpg', caption: 'Sweep-7 popped out of the crate ready for his big debut.' },
-          { src: '/images/p2-2.jpg', caption: 'One heroic spin later, the soapy bucket won Round One.' },
-          { src: '/images/p2-3.jpg', caption: 'Sam couldn’t help grinning as he offered a polite thumbs-up.' }
+          { src: 'images/p2-1.jpg', caption: 'Sweep-7 popped out of the crate ready for his big debut.' },
+          { src: 'images/p2-2.jpg', caption: 'One heroic spin later, the soapy bucket won Round One.' },
+          { src: 'images/p2-3.jpg', caption: 'Sam couldn’t help grinning as he offered a polite thumbs-up.' }
         ]
       },
 
@@ -514,8 +514,8 @@
           { type: 'sweep', beat: 'Boots-n-cats! BEEP-BOOP!', text: '“Say no more! My scanner detects TWO legendary spots in Sector 4: the loud Rooftop Sky-Market, or the echoing Maintenance Tunnels below.”' }
         ],
         panels: [
-          { src: '/images/p3-1.jpg', caption: 'Sweep-7 projected two glowing arrows into the dusk.' },
-          { src: '/images/p3-2.jpg', caption: 'High above sat the Sky-Market; below waited the tunnels.' }
+          { src: 'images/p3-1.jpg', caption: 'Sweep-7 projected two glowing arrows into the dusk.' },
+          { src: 'images/p3-2.jpg', caption: 'High above sat the Sky-Market; below waited the tunnels.' }
         ],
         choicePrompt: 'Where should Sam and Sweep-7 go first?',
         choices: [
@@ -563,6 +563,7 @@
           { label: 'Back to Choice #1', desc: 'Try the other pathway', target: 'ch1_p3' }
         ]
       }
+      /* === PASTE NEW PAGES/BRANCHES RIGHT BELOW THIS LINE === */
     };
 
     /* =====================================================================
@@ -635,7 +636,7 @@
           bodyEl.appendChild(div);
         });
 
-        // Right page panels (with clear fallback if an image fails to load)
+        // Right page panels
         const panelsEl = document.getElementById('panels');
         panelsEl.innerHTML = '';
         n.panels.forEach((p, idx) => {
