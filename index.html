@@ -251,7 +251,7 @@
     }
 
     /* ==========================================================================
-       Cinematic Media Panel Containers (No SVG Cartoons)
+       Cinematic Media Panel Containers
        ========================================================================== */
     .media-panel {
       position: relative;
@@ -550,9 +550,6 @@
   <script>
     /* ========================================================================
        1. Audio Controller (Ready for Future Beatbox & SFX Clips)
-       ========================================================================
-       When a node includes `audioUrl: "audio/sweep7_beat1.mp3"`, it will play
-       automatically on page turn if unmuted, and stop cleanly on mute/change.
        ======================================================================== */
     class BookletAudioController {
       constructor() {
@@ -606,14 +603,6 @@
 
     /* ========================================================================
        2. JSON-Driven Story Engine (STORY_NODES)
-       ========================================================================
-       Each panel accepts:
-         - panelLabel: string (e.g., "Panel 1")
-         - aspect: "16:9" | "4:3"
-         - mediaUrl: string | null (for .png / .webp / .jpg)
-         - videoUrl: string | null (for looping .mp4 / .webm)
-         - caption: string
-       Each node accepts an optional `audioUrl: string | null`.
        ======================================================================== */
     const STORY_NODES = {
       ch1_p1: {
@@ -626,7 +615,7 @@
         indicator: 'Chapter 1 • Page 1 of 3',
         prevId: null,
         nextId: 'ch1_p2',
-        audioUrl: null, // Future hook: e.g. "audio/ch1_p1_ambience.mp3"
+        audioUrl: null,
         blocks: [
           {
             type: 'narrative',
@@ -650,21 +639,21 @@
           {
             panelLabel: 'Panel 1',
             aspect: '16:9',
-            mediaUrl: null,
+            mediaUrl: 'images/p1-1.jpg',
             videoUrl: null,
             caption: 'Twilight settled over Sector 4 as Sam watched the sky-trams pass.'
           },
           {
             panelLabel: 'Panel 2',
             aspect: '16:9',
-            mediaUrl: null,
+            mediaUrl: 'images/p1-2.jpg',
             videoUrl: null,
             caption: 'Down in the misty alley, only the recycling bins hummed back.'
           },
           {
             panelLabel: 'Panel 3',
             aspect: '16:9',
-            mediaUrl: null,
+            mediaUrl: 'images/p1-3.jpg',
             videoUrl: null,
             caption: 'Two glowing cyan pixels peeked out from behind the crates.'
           }
@@ -682,7 +671,7 @@
         indicator: 'Chapter 1 • Page 2 of 3',
         prevId: 'ch1_p1',
         nextId: 'ch1_p3',
-        audioUrl: null, // Future hook: e.g. "audio/sweep7_intro_beatbox.mp3"
+        audioUrl: null,
         blocks: [
           {
             type: 'narrative',
@@ -708,21 +697,21 @@
           {
             panelLabel: 'Panel 1',
             aspect: '16:9',
-            mediaUrl: null,
+            mediaUrl: 'images/p2-1.jpg',
             videoUrl: null,
             caption: 'Sweep-7 popped out of the crate ready for his big debut.'
           },
           {
             panelLabel: 'Panel 2',
             aspect: '16:9',
-            mediaUrl: null,
+            mediaUrl: 'images/p2-2.jpg',
             videoUrl: null,
             caption: 'One heroic spin later, the soapy bucket won Round One.'
           },
           {
             panelLabel: 'Panel 3',
             aspect: '16:9',
-            mediaUrl: null,
+            mediaUrl: 'images/p2-3.jpg',
             videoUrl: null,
             caption: 'Sam couldn’t help grinning as he offered a polite thumbs-up.'
           }
@@ -740,7 +729,7 @@
         indicator: 'Chapter 1 • Page 3 of 3 (Choice #1)',
         prevId: 'ch1_p2',
         nextId: null,
-        audioUrl: null, // Future hook: e.g. "audio/sweep7_holoscan.mp3"
+        audioUrl: null,
         blocks: [
           {
             type: 'narrative',
@@ -766,14 +755,14 @@
           {
             panelLabel: 'Panel 1',
             aspect: '4:3',
-            mediaUrl: null,
+            mediaUrl: null, // Future: 'images/p3-1.jpg'
             videoUrl: null,
             caption: 'Sweep-7 beamed as two holographic arrows projected into the dusk.'
           },
           {
             panelLabel: 'Panel 2',
             aspect: '4:3',
-            mediaUrl: null,
+            mediaUrl: null, // Future: 'images/p3-2.jpg'
             videoUrl: null,
             caption: 'High above sat the Rooftop Sky-Market; below waited the echoing tunnels.'
           }
@@ -795,7 +784,7 @@
         ]
       },
 
-      // Stub Node — Branch A (Ready for Pillar 2: Choice #2 -> #3 -> Endings)
+      // Stub Node — Branch A
       pathA_p1: {
         id: 'pathA_p1',
         chapter: 'Chapter 2A',
@@ -850,7 +839,7 @@
         ]
       },
 
-      // Stub Node — Branch B (Ready for Pillar 2: Choice #2 -> #3 -> Endings)
+      // Stub Node — Branch B
       pathB_p1: {
         id: 'pathB_p1',
         chapter: 'Chapter 2B',
@@ -1051,7 +1040,7 @@
           leftContent.appendChild(el);
         });
 
-        // Right page clean media panel containers (supports videoUrl, mediaUrl, or refined empty frame)
+        // Right page clean media panel containers
         const rightPanels = document.getElementById('right-panels');
         rightPanels.innerHTML = '';
         node.panels.forEach((panel, idx) => {
